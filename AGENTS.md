@@ -20,3 +20,19 @@ the status says it has not started, comment `@codex review`.
 
 Checks: `pnpm typecheck`, `pnpm test`. Try it against real machines with
 `pnpm --filter t3-fleet build && node apps/cli/dist/bin.mjs status`.
+
+## The developer's machines are a live fleet
+
+- `fix`, `sync`, `setup`, `leave`, `invite`, `approve`, `reject`, `t3 update`, `secrets`, `skills`/`mcp add`,
+  applying anything in `ui` and `fleet_apply_fixes` change real machines or the shared fleet config and need the
+  owner's go-ahead. `status`, `doctor` and `fix --dry-run` are read-only, but `status --changes` moves the baseline
+  that scheduled checks compare against, so use plain `status`.
+- A T3 update restarts that machine's T3 server and stops every thread on it, possibly yours.
+- The developer's `t3-fleet` command can be this checkout's `apps/cli/dist`, so a build replaces it, and a fix
+  run from it installs that bundle on every machine. Deploy only when asked, from a clean commit.
+- A commit on the fleet config repo's `main` reaches every machine within seconds.
+- Your shell may carry `T3_FLEET_CHECKOUT` and `T3_FLEET_SYNC_LOCK` from a real sync: run tests with
+  `env -u T3_FLEET_SYNC_LOCK`.
+- Secrets and tokens here are real. Never print, log or commit a decrypted value. This repo is public, so tests
+  and examples use made-up hosts and data.
+- Renaming the repo, npm package or Homebrew formula changes what users install: ask first.
